@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM RV Ímola - Login</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="48x48" href="RV IMOLA_Prancheta 1 (1).png">
+    <link rel="icon" type="image/png" sizes="64x64" href="RV IMOLA_Prancheta 1 (1).png">
+    <link rel="icon" type="image/png" sizes="192x192" href="RV IMOLA_Prancheta 1 (1).png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+        }
+
+        .auth-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .logo-placeholder {
+            width: 250px;
+            height: 80px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 0 auto 30px auto;
+        }
+
+        .auth-form {
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #4a90e2;
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #666;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+            z-index: 10;
+        }
+
+        .password-toggle:hover {
+            color: #4a90e2;
+        }
+
+        .password-container input {
+            padding-right: 50px;
+        }
+
+        .auth-button {
+            width: 100%;
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .auth-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.4);
+        }
+
+        .auth-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .message {
+            font-size: 0.9rem;
+            margin-top: 10px;
+            text-align: center;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .error {
+            color: #dc3545;
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+        }
+
+        .success {
+            color: #155724;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+        }
+
+        @media (max-width: 768px) {
+            .auth-card {
+                padding: 30px 20px;
+                margin: 10px;
+                max-width: 95%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 25px 15px;
+                margin: 5px;
+                border-radius: 15px;
+            }
+
+            .form-group {
+                margin-bottom: 15px;
+            }
+
+            .form-group input {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            .auth-button {
+                padding: 12px;
+                font-size: 1rem;
+            }
+
+            .logo-placeholder {
+                width: 200px;
+                height: 60px;
+                font-size: 1rem;
+            }
+        }
+
+        input[type="password"]::-ms-reveal,
+        input[type="password"]::-ms-clear {
+            display: none;
+        }
+
+        input[type="password"]::-webkit-credentials-auto-fill-button {
+            display: none !important;
+            visibility: hidden;
+            pointer-events: none;
+            position: absolute;
+            right: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-logo"></div>
+            <img src="Logo-RVImola-02.png" width="250px" height="80px">
+            <div class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email:</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Senha:</label>
+                    <div class="password-container">
+                        <input type="password" id="loginPassword" required autocomplete="new-password">
+                        <i class="fas fa-eye password-toggle" onclick="togglePassword('loginPassword', this)"></i>
+                    </div>
+                </div>
+                <button type="button" class="auth-button" onclick="login()" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Entrar no CRM
+                </button>
+                <div id="loginMessage"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+
+        // COLE A URL DA SUA API AQUI
+        const API_URL = 'https://script.google.com/macros/s/AKfycbzxx1PsyCx8gMsS9S3gqnfZRZ9KqaKwgn0dAtCwQWH3kpm3LlNOmghC0OLL7KY-EiOf/exec';
+
+        async function login() {
+            console.log('Iniciando login...');
+
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const messageDiv = document.getElementById('loginMessage');
+            const loginBtn = document.getElementById('loginBtn');
+
+            if (!email || !password) {
+                messageDiv.innerHTML = '<div class="message error">Por favor, preencha email e senha</div>';
+                return;
+            }
+
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verificando...';
+
+            try {
+                // AUTENTICAR NA API
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        action: 'authenticate',
+                        email: email,
+                        password: password
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // Salvar usuário logado
+                    localStorage.setItem('rvImola_currentUser', JSON.stringify(result.user));
+
+                    messageDiv.innerHTML = '<div class="message success">Login realizado! Redirecionando...</div>';
+
+                    setTimeout(() => {
+                        window.location.href = 'asalvacao.html';
+                    }, 1000);
+
+                } else {
+                    // Tentar login local como fallback
+                    const usuarios = initializeLocalUsers();
+                    const usuarioLocal = usuarios.find(user =>
+                        user.email.toLowerCase() === email.toLowerCase() &&
+                        user.senha === password &&
+                        user.ativo.toUpperCase() === 'SIM'
+                    );
+
+                    if (usuarioLocal) {
+                        localStorage.setItem('rvImola_currentUser', JSON.stringify(usuarioLocal));
+                        messageDiv.innerHTML = '<div class="message success">Login realizado (modo local)! Redirecionando...</div>';
+
+                        setTimeout(() => {
+                            window.location.href = 'asalvacao.html';
+                        }, 1000);
+                    } else {
+                        messageDiv.innerHTML = '<div class="message error">Email ou senha incorretos</div>';
+                        loginBtn.disabled = false;
+                        loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Entrar no CRM';
+                    }
+                }
+
+            } catch (error) {
+                console.error('Erro na autenticação:', error);
+                messageDiv.innerHTML = '<div class="message error">Erro ao conectar. Tentando modo offline...</div>';
+
+                // Fallback para login local
+                const usuarios = initializeLocalUsers();
+                const usuarioLocal = usuarios.find(user =>
+                    user.email.toLowerCase() === email.toLowerCase() &&
+                    user.senha === password
+                );
+
+                if (usuarioLocal) {
+                    localStorage.setItem('rvImola_currentUser', JSON.stringify(usuarioLocal));
+                    setTimeout(() => window.location.href = 'crm.html', 1000);
+                } else {
+                    loginBtn.disabled = false;
+                    loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Entrar no CRM';
+                }
+            }
+        }
+
+        // Sistema de proteção de dados
+        function protectDataFromAuth() {
+            console.log('🛡️ Protegendo dados...');
+
+            try {
+                const backupData = {
+                    clients: localStorage.getItem('rvImola_clients'),
+                    leads: localStorage.getItem('rvImola_leads'),
+                    perdidos: localStorage.getItem('rvImola_perdidos'),
+                    team: localStorage.getItem('rvImola_team'),
+                    meetings: localStorage.getItem('rvImola_meetings')
+                };
+
+                localStorage.setItem('rvImola_backup_data', JSON.stringify(backupData));
+                console.log('💾 Backup dos dados criado');
+                return backupData;
+
+            } catch (error) {
+                console.error('❌ Erro ao criar backup:', error);
+                return null;
+            }
+        }
+
+        function restoreDataAfterAuth() {
+            console.log('🔄 Restaurando dados...');
+
+            try {
+                const backupData = JSON.parse(localStorage.getItem('rvImola_backup_data') || '{}');
+
+                if (backupData.clients) {
+                    localStorage.setItem('rvImola_clients', backupData.clients);
+                    window.clients = JSON.parse(backupData.clients);
+                }
+
+                if (backupData.leads) {
+                    localStorage.setItem('rvImola_leads', backupData.leads);
+                    window.leads = JSON.parse(backupData.leads);
+                }
+
+                if (backupData.perdidos) {
+                    localStorage.setItem('rvImola_perdidos', backupData.perdidos);
+                    window.perdidos = JSON.parse(backupData.perdidos);
+                }
+
+                if (backupData.team) {
+                    localStorage.setItem('rvImola_team', backupData.team);
+                    window.team = JSON.parse(backupData.team);
+                }
+
+                if (backupData.meetings) {
+                    localStorage.setItem('rvImola_meetings', backupData.meetings);
+                    window.meetings = JSON.parse(backupData.meetings);
+                }
+
+                console.log('✅ Dados restaurados com sucesso');
+                localStorage.removeItem('rvImola_backup_data');
+                return true;
+
+            } catch (error) {
+                console.error('❌ Erro ao restaurar dados:', error);
+                return false;
+            }
+        }
+
+        function loadDataProtected() {
+            console.log('📂 Carregando dados...');
+
+            try {
+                let clientsData = localStorage.getItem('rvImola_clients');
+
+                if (!clientsData || clientsData === 'null' || clientsData === 'undefined') {
+                    console.log('⚠️ Dados corrompidos, tentando restaurar backup...');
+                    restoreDataAfterAuth();
+                    clientsData = localStorage.getItem('rvImola_clients');
+                }
+
+                if (clientsData) {
+                    try {
+                        const parsedClients = JSON.parse(clientsData);
+                        if (Array.isArray(parsedClients)) {
+                            window.clients = parsedClients.map((client, index) => ({
+                                ...client,
+                                id: client.id || (Date.now() + index)
+                            }));
+                        } else {
+                            throw new Error('Dados não são um array válido');
+                        }
+                    } catch (parseError) {
+                        console.error('❌ Erro ao parsear clientes:', parseError);
+                        window.clients = [];
+                    }
+                } else {
+                    window.clients = [];
+                }
+
+                window.leads = JSON.parse(localStorage.getItem('rvImola_leads') || '[]');
+                window.perdidos = JSON.parse(localStorage.getItem('rvImola_perdidos') || '[]');
+                window.team = JSON.parse(localStorage.getItem('rvImola_team') || '[]');
+                window.meetings = JSON.parse(localStorage.getItem('rvImola_meetings') || '[]');
+
+                console.log(`✅ Dados carregados: ${clients.length} clientes, ${leads.length} leads`);
+
+            } catch (error) {
+                console.error('❌ Erro ao carregar dados:', error);
+                window.clients = [];
+                window.leads = [];
+                window.perdidos = [];
+                window.team = [];
+                window.meetings = [];
+            }
+        }
+
+        function monitorLocalStorageChanges() {
+            const originalSetItem = localStorage.setItem;
+
+            localStorage.setItem = function (key, value) {
+                if (key.startsWith('rvImola_') && key !== 'rvImola_currentUser' && key !== 'rvImola_sessionData') {
+                    if (value === 'null' || value === 'undefined' || value === '') {
+                        console.log('❌ Tentativa de corromper dados bloqueada para:', key);
+                        return;
+                    }
+                }
+                return originalSetItem.call(this, key, value);
+            };
+        }
+
+        function initSecureSystem() {
+            console.log('🚀 Inicializando sistema...');
+            monitorLocalStorageChanges();
+            protectDataFromAuth();
+            loadDataProtected();
+
+            setTimeout(() => {
+                if (!Array.isArray(window.clients) || window.clients.length === 0) {
+                    console.log('⚠️ Verificando integridade dos dados...');
+                    restoreDataAfterAuth();
+                    loadDataProtected();
+                }
+                console.log('✅ Sistema inicializado!');
+            }, 1000);
+        }
+
+        // Inicializar usuários locais (você pode adicionar ou remover usuários aqui)
+        function initializeLocalUsers() {
+            const localUsersKey = 'rvImola_localUsers';
+            let users = JSON.parse(localStorage.getItem(localUsersKey) || '[]');
+
+            // Se não houver usuários, criar usuário padrão
+            if (users.length === 0) {
+                users = [
+                    {
+                        nome: "Administrador",
+                        email: "admin@rvimola.com",
+                        senha: "123",
+                        cargo: "Diretor",
+                        ativo: "SIM"
+                    }
+                ];
+                localStorage.setItem(localUsersKey, JSON.stringify(users));
+            }
+
+            return users;
+        }
+
+        function redirectToCRM() {
+            window.location.href = 'asalvacao.html';
+        }
+
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('Sistema de login RV Ímola carregado!');
+            initSecureSystem();
+
+            const savedUser = localStorage.getItem('rvImola_currentUser');
+            if (savedUser) {
+                console.log('Usuário já logado, redirecionando...');
+                redirectToCRM();
+            }
+        });
+
+        document.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                login();
+            }
+        });
+
+        function togglePassword(inputId, toggleIcon) {
+            const passwordInput = document.getElementById(inputId);
+            const icon = toggleIcon;
+
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+            } else {
+                passwordInput.type = "password";
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            }
+        }
+
+        window.protectDataFromAuth = protectDataFromAuth;
+        window.restoreDataAfterAuth = restoreDataAfterAuth;
+        window.loadDataProtected = loadDataProtected;
+
+        console.log('🛡️ Sistema de proteção de dados ativo!');
+
+        
+    </script>
+</body>
+
+</html>
